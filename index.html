@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumstead Electrical — Concept Redesign</title>
+<meta name="description" content="A modern concept redesign for Plumstead Electrical, Cape Town's trade electrical & lighting supplier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#14161A;
+    --panel:#1C1F26;
+    --panel-2:#22262E;
+    --amber:#FFB627;
+    --copper:#C97C3D;
+    --off-white:#F3EFE6;
+    --muted:#9AA0AC;
+    --circuit-green:#3DDC97;
+    --line:rgba(243,239,230,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--graphite);
+    color:var(--off-white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.02em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--amber);color:var(--graphite);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Demo badge ---------- */
+  .demo-badge{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:999;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:11px;
+    padding:9px 14px;
+    border-radius:100px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  }
+  .demo-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse-dot 2s ease-in-out infinite;}
+  @keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 5%;
+    background:linear-gradient(to bottom, rgba(20,22,26,0.9), transparent);
+    backdrop-filter:blur(6px);
+    transition:background 0.3s ease, padding 0.3s ease;
+  }
+  header.scrolled{
+    background:rgba(20,22,26,0.85);
+    padding:14px 5%;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:19px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .logo .bolt{color:var(--amber);}
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    font-size:14px;color:var(--off-white);opacity:0.75;
+    position:relative;transition:opacity 0.2s;
+  }
+  nav a:hover{opacity:1;}
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:11px 22px;
+    border-radius:6px;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-block;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--graphite);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(255,182,39,0.28);
+  }
+  .btn-ghost{
+    border:1px solid rgba(243,239,230,0.25);
+    color:var(--off-white);
+  }
+  .btn-ghost:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+  }
+  .menu-toggle{display:none;background:none;border:none;color:var(--off-white);font-size:22px;cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:680px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+  }
+  #hero-canvas{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    opacity:0.9;
+  }
+  .hero-grid{
+    position:absolute;inset:0;z-index:0;
+    background-image:
+      linear-gradient(rgba(243,239,230,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,239,230,0.045) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(circle at 50% 40%, black 10%, transparent 70%);
+  }
+  .hero-glow{
+    position:absolute;
+    width:900px;height:900px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,182,39,0.14), transparent 65%);
+    top:-320px;right:-200px;
+    z-index:0;
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    max-width:760px;
+    padding:0 5%;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;color:var(--amber);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';width:26px;height:1px;background:var(--amber);
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 74px);
+    line-height:1.03;
+    font-weight:700;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{color:var(--amber);}
+  .hero p{
+    font-size:18px;
+    color:var(--muted);
+    max-width:520px;
+    line-height:1.6;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+  .scroll-cue{
+    position:absolute;bottom:36px;left:5%;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    font-size:11px;color:var(--muted);
+  }
+  .scroll-cue .line{
+    width:1px;height:38px;background:linear-gradient(var(--amber), transparent);
+    animation:scroll-cue-move 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-cue-move{0%{opacity:0.2;}50%{opacity:1;}100%{opacity:0.2;}}
+
+  /* ---------- Trust bar ---------- */
+  .trust-bar{
+    position:relative;z-index:2;
+    display:flex;flex-wrap:wrap;gap:0;
+    border-top:1px solid var(--line);
+    background:rgba(28,31,38,0.5);
+  }
+  .trust-item{
+    flex:1 1 200px;
+    padding:22px 5%;
+    border-right:1px solid var(--line);
+  }
+  .trust-item:last-child{border-right:none;}
+  .trust-item .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;font-weight:700;color:var(--amber);
+    display:block;margin-bottom:4px;
+  }
+  .trust-item .label{font-size:12px;color:var(--muted);}
+
+  /* ---------- Section basics ---------- */
+  section{padding:120px 5%;position:relative;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head .eyebrow{color:var(--copper);}
+  .section-head .eyebrow::before{background:var(--copper);}
+  .section-head h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:16px;}
+  .section-head p{color:var(--muted);font-size:16px;line-height:1.65;}
+
+  /* ---------- Categories ---------- */
+  .categories{background:var(--graphite);}
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cat-card{
+    background:var(--panel);
+    padding:38px 30px;
+    transition:transform 0.35s ease, background 0.35s ease;
+    transform-style:preserve-3d;
+    will-change:transform;
+    position:relative;
+    overflow:hidden;
+  }
+  .cat-card::after{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,182,39,0.10), transparent 55%);
+    opacity:0;
+    transition:opacity 0.3s ease;
+    pointer-events:none;
+  }
+  .cat-card:hover::after{opacity:1;}
+  .cat-card:hover{background:var(--panel-2);}
+  .cat-icon{
+    width:46px;height:46px;
+    margin-bottom:26px;
+    color:var(--amber);
+  }
+  .cat-card .code{font-size:11px;color:var(--muted);margin-bottom:10px;display:block;}
+  .cat-card h3{font-size:20px;font-weight:600;margin-bottom:10px;}
+  .cat-card p{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:20px;}
+  .cat-link{font-size:13px;color:var(--amber);display:inline-flex;align-items:center;gap:6px;}
+  .cat-link svg{width:14px;height:14px;transition:transform 0.2s ease;}
+  .cat-card:hover .cat-link svg{transform:translateX(4px);}
+
+  /* ---------- Solar / parallax feature ---------- */
+  .feature{
+    background:var(--panel);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+    overflow:hidden;
+  }
+  .feature-visual{
+    position:relative;
+    height:460px;
+    border-radius:12px;
+    overflow:hidden;
+    background:linear-gradient(160deg,#1a1d23,#0f1114);
+    border:1px solid var(--line);
+  }
+  .feature-visual .layer{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feature-visual svg{width:100%;height:100%;}
+  .feature-copy .eyebrow{color:var(--circuit-green);}
+  .feature-copy .eyebrow::before{background:var(--circuit-green);}
+  .feature-copy h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:18px;font-weight:700;}
+  .feature-copy p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:28px;}
+  .feature-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+  .feature-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--off-white);}
+  .feature-list li .tick{
+    width:18px;height:18px;flex:none;margin-top:2px;color:var(--circuit-green);
+  }
+
+  /* ---------- Branches ---------- */
+  .branches{background:var(--graphite);}
+  .branch-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .branch-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:32px;
+    position:relative;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .branch-card:hover{transform:translateY(-6px);border-color:rgba(255,182,39,0.4);}
+  .branch-card .pin{
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(255,182,39,0.12);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);margin-bottom:20px;
+  }
+  .branch-card h3{font-size:19px;font-weight:600;margin-bottom:8px;}
+  .branch-card p{font-size:14px;color:var(--muted);line-height:1.6;}
+  .branch-card .tag{
+    display:inline-block;margin-top:16px;
+    font-size:11px;color:var(--circuit-green);
+    padding:5px 10px;border:1px solid rgba(61,220,151,0.3);border-radius:100px;
+  }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg, #1c1f26, #14161A 60%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    padding:110px 5%;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-banner::before{
+    content:'';
+    position:absolute;
+    width:600px;height:600px;
+    background:radial-gradient(circle, rgba(255,182,39,0.10), transparent 65%);
+    top:-260px;left:50%;transform:translateX(-50%);
+  }
+  .cta-banner h2{
+    font-size:clamp(28px,4.4vw,48px);
+    font-weight:700;max-width:680px;margin:0 auto 20px;
+    position:relative;z-index:1;
+  }
+  .cta-banner p{
+    color:var(--muted);max-width:520px;margin:0 auto 38px;
+    font-size:16px;position:relative;z-index:1;
+  }
+  .cta-banner .hero-ctas{justify-content:center;position:relative;z-index:1;margin-bottom:0;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:64px 5% 32px;
+    background:var(--graphite);
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:48px;
+    padding-bottom:48px;border-bottom:1px solid var(--line);margin-bottom:28px;
+  }
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{color:var(--muted);font-size:13.5px;max-width:280px;line-height:1.6;}
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .footer-col h4{font-size:12px;color:var(--muted);margin-bottom:16px;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .footer-col a{font-size:14px;color:var(--off-white);opacity:0.8;}
+  .footer-col a:hover{opacity:1;color:var(--amber);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12px;color:var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .feature{grid-template-columns:1fr;}
+    .feature-visual{height:320px;}
+    .branch-grid{grid-template-columns:1fr;}
+    .trust-item{flex:1 1 50%;}
+  }
+  @media (max-width:680px){
+    nav{display:none;}
+    .menu-toggle{display:block;}
+    .cat-grid{grid-template-columns:1fr;}
+    .hero p{font-size:16px;}
+    section{padding:80px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-badge"><span class="dot"></span> Concept preview — not the live site</div>
+
+<header id="site-header">
+  <div class="logo"><span class="bolt">⚡</span> Plumstead Electrical</div>
+  <nav>
+    <ul>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#solar">Solar</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-links">
+    <a href="#contact" class="btn btn-primary">Get a Quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow mono">Cape Town · Trade &amp; Retail Electrical Supplier</div>
+    <h1>Wired for the trade.<br>Built for <span class="accent">today.</span></h1>
+    <p>From circuit breakers to full solar installs — everything an electrician, contractor, or homeowner needs, backed by three branches across Cape Town and stock you can count on.</p>
+    <div class="hero-ctas">
+      <a href="#categories" class="btn btn-primary">Browse Categories</a>
+      <a href="#contact" class="btn btn-ghost">Talk to a Branch</a>
+    </div>
+  </div>
+  <div class="scroll-cue mono"><span class="line"></span> Scroll</div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="num">3</span><span class="label mono">Branches in Cape Town</span></div>
+  <div class="trust-item"><span class="num">Est. 1968</span><span class="label mono">Company Registered</span></div>
+  <div class="trust-item"><span class="num">1000s</span><span class="label mono">Products in Stock</span></div>
+  <div class="trust-item"><span class="num">Trade</span><span class="label mono">Accounts Available</span></div>
+</div>
+
+<section class="categories" id="categories">
+  <div class="section-head">
+    <div class="eyebrow mono">What we stock</div>
+    <h2>Every aisle, organised for how you actually work</h2>
+    <p>The same trusted product range you know — circuit breakers, cable, distribution boards and more — now easier to browse, search, and quote from any device.</p>
+  </div>
+  <div class="cat-grid" id="cat-grid">
+    <div class="cat-card">
+      <span class="code mono">01 / E04</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2M8 12h2M8 16h2M14 8h2M14 12h2M14 16h2"/></svg>
+      <h3>Circuit Breakers</h3>
+      <p>Single, double &amp; triple pole breakers, earth leakages, surge arresters and smart home switching.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="cat-card">
+      <span class="code mono">02 / E06</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12c3 0 3-6 6-6s3 6 6 6 3-6 6-6M3 12c3 0 3 6 6 6s3-6 6-6 3 6 6 6"/></svg>
+      <h3>Wire &amp; Cables</h3>
+      <p>House wire, SWA, surfix, cabtyre and solarflex — cut-to-length or by the roll.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="cat-card">
+      <span class="code mono">03 / E05</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      <h3>Distribution Boards</h3>
+      <p>Din-mount &amp; samite-mount DBs, meter boxes, ready boards and pool distribution boards.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="cat-card">
+      <span class="code mono">04 / E16</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+      <h3>Switchgear</h3>
+      <p>Contactors, starters, overloads, meters and industrial sockets for commercial installs.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="cat-card">
+      <span class="code mono">05 / E21</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+      <h3>Solar &amp; Loadshedding</h3>
+      <p>Inverters, batteries, panels and everything needed to keep the power on.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="cat-card">
+      <span class="code mono">06 / L02</span>
+      <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="6"/><path d="M9.5 21h5M10 17.5h4"/></svg>
+      <h3>LED Lamps &amp; Fittings</h3>
+      <p>Indoor, outdoor and commercial fittings, plus the full LED lamp range.</p>
+      <span class="cat-link">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="solar">
+  <div class="feature-visual" id="solar-visual">
+    <div class="layer" id="solar-svg-layer">
+      <svg viewBox="0 0 400 400" width="100%" height="100%">
+        <defs>
+          <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2a2f38"/>
+            <stop offset="100%" stop-color="#12151a"/>
+          </linearGradient>
+        </defs>
+        <g id="parallax-back" style="transform:translate(0px,0px)">
+          <circle cx="320" cy="80" r="90" fill="rgba(255,182,39,0.06)"/>
+          <circle cx="60" cy="330" r="120" fill="rgba(61,220,151,0.05)"/>
+        </g>
+        <g id="parallax-mid" style="transform:translate(0px,0px)">
+          <rect x="90" y="150" width="220" height="140" rx="6" fill="url(#panelGrad)" stroke="rgba(255,182,39,0.35)" stroke-width="1.5"/>
+          <g stroke="rgba(255,182,39,0.25)" stroke-width="1">
+            <line x1="90" y1="185" x2="310" y2="185"/>
+            <line x1="90" y1="220" x2="310" y2="220"/>
+            <line x1="90" y1="255" x2="310" y2="255"/>
+            <line x1="145" y1="150" x2="145" y2="290"/>
+            <line x1="200" y1="150" x2="200" y2="290"/>
+            <line x1="255" y1="150" x2="255" y2="290"/>
+          </g>
+        </g>
+        <g id="parallax-front" style="transform:translate(0px,0px)">
+          <circle cx="200" cy="220" r="5" fill="#FFB627"/>
+          <path id="bolt-path" d="M195 200 L205 200 L198 218 L210 218 L188 248 L194 226 L184 226 Z" fill="#FFB627"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="feature-copy">
+    <div class="eyebrow mono">Solar &amp; Backup Power</div>
+    <h2>Loadshedding doesn't have to stop the job.</h2>
+    <p>Inverters, lithium &amp; lead-acid batteries, panels and the full range of DC circuit protection — sized and quoted by people who understand South African installs.</p>
+    <ul class="feature-list">
+      <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Inverters &amp; battery systems, residential to commercial</li>
+      <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> DC isolators, breakers, fuses &amp; surge protection</li>
+      <li><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Solar panels &amp; mounting accessories, in stock</li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Get a Solar Quote</a>
+  </div>
+</section>
+
+<section class="branches" id="branches">
+  <div class="section-head">
+    <div class="eyebrow mono">Find us</div>
+    <h2>Three branches. One trusted supplier.</h2>
+    <p>Walk in, call, or set up a trade account — our branches across Cape Town are stocked and ready.</p>
+  </div>
+  <div class="branch-grid">
+    <div class="branch-card">
+      <div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <h3>Plumstead Electrical</h3>
+      <p>Tramways Village, 89 Main Road, Diep River, Cape Town, 7800</p>
+      <span class="tag mono">Head Office</span>
+    </div>
+    <div class="branch-card">
+      <div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <h3>Okavango Electrical</h3>
+      <p>Full trade &amp; retail range, same-day stock availability.</p>
+      <span class="tag mono">Branch</span>
+    </div>
+    <div class="branch-card">
+      <div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <h3>Atlantic Electrical</h3>
+      <p>Full trade &amp; retail range, same-day stock availability.</p>
+      <span class="tag mono">Branch</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" id="contact">
+  <h2>Let's put your business on this website.</h2>
+  <p>This is a concept preview built from your public catalogue. If the direction feels right, we can shape it around your real branch details, stock feed, and trade account system.</p>
+  <div class="hero-ctas">
+    <a href="tel:0217153151" class="btn btn-primary">Call (021) 715 3151</a>
+    <a href="https://www.facebook.com/plumsteadelectricalandlighting/" class="btn btn-ghost">Visit Facebook Page</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span class="bolt">⚡</span> Plumstead Electrical</div>
+      <p>Trade &amp; retail electrical, lighting and solar supplier with branches across Cape Town.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4 class="mono">Shop</h4>
+        <ul>
+          <li><a href="#categories">Circuit Breakers</a></li>
+          <li><a href="#categories">Wire &amp; Cables</a></li>
+          <li><a href="#solar">Solar &amp; Loadshedding</a></li>
+          <li><a href="#categories">Lighting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Company</h4>
+        <ul>
+          <li><a href="#branches">Branches</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Account Applications</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Tramways Village, 89 Main Road, Diep River, Cape Town, 7800 · Tel: (021) 715 3151</span>
+    <span>Concept redesign prepared by Jevon Thomas — not an official Plumstead Electrical site</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ---------- Header scroll state ----------
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ---------- Category card tilt + glow ----------
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+      const rx = ((y / r.height) - 0.5) * -6;
+      const ry = ((x / r.width) - 0.5) * 6;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // ---------- Solar SVG parallax ----------
+  const solarVisual = document.getElementById('solar-visual');
+  const back = document.getElementById('parallax-back');
+  const mid = document.getElementById('parallax-mid');
+  const front = document.getElementById('parallax-front');
+  if (solarVisual) {
+    window.addEventListener('scroll', () => {
+      const r = solarVisual.getBoundingClientRect();
+      const progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      const p = Math.max(-1, Math.min(1, (progress - 0.5) * 2));
+      back.style.transform = `translate(${p * 10}px, ${p * -18}px)`;
+      mid.style.transform = `translate(${p * -6}px, ${p * -8}px)`;
+      front.style.transform = `translate(${p * 4}px, ${p * -4}px)`;
+    });
+  }
+
+  // ---------- Three.js hero: pulsing circuit sphere ----------
+  (function initHero(){
+    const canvas = document.getElementById('hero-canvas');
+    const heroSection = document.querySelector('.hero');
+    if (!canvas || !window.THREE) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 0, 9);
+
+    function size() {
+      const w = heroSection.clientWidth, h = heroSection.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    // Core geometry: icosahedron wireframe "circuit sphere"
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const icoGeo = new THREE.IcosahedronGeometry(2.6, 1);
+    const edges = new THREE.EdgesGeometry(icoGeo);
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xffb627, transparent: true, opacity: 0.55 });
+    const lines = new THREE.LineSegments(edges, lineMat);
+    group.add(lines);
+
+    // Nodes at vertices
+    const nodeGeo = new THREE.SphereGeometry(0.045, 8, 8);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xc97c3d });
+    const positions = icoGeo.attributes.position;
+    const seen = new Set();
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i).toFixed(3), y = positions.getY(i).toFixed(3), z = positions.getZ(i).toFixed(3);
+      const key = x + ',' + y + ',' + z;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const node = new THREE.Mesh(nodeGeo, nodeMat);
+      node.position.set(positions.getX(i), positions.getY(i), positions.getZ(i));
+      group.add(node);
+    }
+
+    // Ambient particle field
+    const particleCount = 140;
+    const particleGeo = new THREE.BufferGeometry();
+    const particlePos = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      particlePos[i*3] = (Math.random() - 0.5) * 18;
+      particlePos[i*3+1] = (Math.random() - 0.5) * 12;
+      particlePos[i*3+2] = (Math.random() - 0.5) * 10 - 2;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0xf3efe6, size: 0.02, transparent: true, opacity: 0.35 });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5);
+      mouseY = (e.clientY / window.innerHeight - 0.5);
+    });
+
+    let scrollFactor = 0;
+    window.addEventListener('scroll', () => {
+      scrollFactor = Math.min(window.scrollY / (window.innerHeight || 1), 1);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (!prefersReducedMotion) {
+        group.rotation.y = t * 0.15 + mouseX * 0.6;
+        group.rotation.x = t * 0.06 + mouseY * 0.4;
+        particles.rotation.y = t * 0.02;
+      }
+      group.position.y = -scrollFactor * 1.4;
+      group.scale.setScalar(1 - scrollFactor * 0.15);
+
+      // pulse edge opacity like current flowing
+      lineMat.opacity = 0.45 + Math.sin(t * 1.4) * 0.15;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+</script>
+</body>
+</html>
